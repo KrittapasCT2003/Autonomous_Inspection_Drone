@@ -1,0 +1,48 @@
+#!/bin/bash
+# Complete restart script for SLAM system
+
+echo "🔄 Stopping all processes..."
+
+# Kill all related processes
+pkill -f "ros2 launch iris_maze"
+pkill -f "ros2 launch ardupilot_cartographer"
+pkill -f "mavproxy"
+pkill -f "gz sim"
+pkill -f "arducopter"
+
+sleep 3
+
+echo "✅ All processes stopped"
+echo ""
+echo "📋 To restart the system, open these terminals:"
+echo ""
+echo "═══════════════════════════════════════════════════"
+echo "Terminal 1: Simulation"
+echo "═══════════════════════════════════════════════════"
+echo "source ~/ardu_ws/install/setup.bash"
+echo "ros2 launch iris_maze_lidar.launch.py lidar_dim:=2"
+echo ""
+echo "═══════════════════════════════════════════════════"
+echo "Terminal 2: Cartographer SLAM"
+echo "═══════════════════════════════════════════════════"
+echo "source ~/ardu_ws/install/setup.bash"
+echo "ros2 launch ardupilot_cartographer cartographer.launch.py"
+echo ""
+echo "═══════════════════════════════════════════════════"
+echo "Terminal 3: RViz"
+echo "═══════════════════════════════════════════════════"
+echo "~/ardu_ws/open_slam_rviz.sh"
+echo ""
+echo "═══════════════════════════════════════════════════"
+echo "Terminal 4: MAVProxy (รอ 10 วินาทีหลังเปิด Simulation)"
+echo "═══════════════════════════════════════════════════"
+echo "mavproxy.py --master=tcp:127.0.0.1:5760 --console"
+echo ""
+echo "═══════════════════════════════════════════════════"
+echo ""
+echo "เมื่อเชื่อมต่อ MAVProxy ได้แล้ว พิมพ์:"
+echo "  param set ARMING_CHECK 0"
+echo "  mode GUIDED"
+echo "  arm throttle"
+echo "  takeoff 3"
+echo ""

@@ -1,0 +1,54 @@
+# ArduPilot SITL files
+*.tlog
+*.tlog.raw
+eeprom.bin
+mav.tlog*
+
+# Crash dumps
+dumpcore.*
+dumpstack.*
+
+# TF frames outputs
+frames_*.gv
+frames_*.pdf
+
+# Build directories
+build/
+install/
+log/
+logs/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ROS
+.catkin_workspace
+*.bag
+*.bag.active
+
+# Gazebo
+.gazebo/
+
+# Micro-XRCE-DDS-Gen
+Micro-XRCE-DDS-Gen/build/
+
+# Terrain data
+terrain/*
+
+# Test results
+test/logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
