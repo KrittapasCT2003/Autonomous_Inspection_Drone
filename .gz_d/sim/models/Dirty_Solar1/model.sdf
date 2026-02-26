@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="dirty_solar1">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>2.0 1.0 0.05</size> </box>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://Dirty_Solar1/materials/textures/Abnormal_Solar1.jpg</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>2.0 1.0 0.05</size></box>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>
