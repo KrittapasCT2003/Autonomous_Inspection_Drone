@@ -1,3 +1,7 @@
+# ==========================================
+# ArduPilot ROS 2 Drone Workspace - .gitignore
+# ==========================================
+
 # ArduPilot SITL files
 *.tlog
 *.tlog.raw
@@ -12,10 +16,12 @@ dumpstack.*
 frames_*.gv
 frames_*.pdf
 
-# Build directories
+# Colcon build outputs
 build/
 install/
 log/
+
+# ArduPilot logs (binary)
 logs/
 
 # Python cache
@@ -25,29 +31,36 @@ __pycache__/
 *.pyd
 .Python
 
-# ROS
-.catkin_workspace
+# ROS bags
 *.bag
 *.bag.active
+.catkin_workspace
 
-# Gazebo
+# Gazebo cache
 .gazebo/
 
-# Micro-XRCE-DDS-Gen
-Micro-XRCE-DDS-Gen/build/
+# Micro-XRCE-DDS-Gen (cloned dependency)
+Micro-XRCE-DDS-Gen/
 
 # Terrain data
-terrain/*
+terrain/
+
+# Saved maps (generated output)
+maps/
 
 # Test results
-test/logs/
+test/
 
-# IDE
+# IDE / Editor
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+
+# OS
+.DS_Store
+Thumbs.db
 
 # OS
 .DS_Store

@@ -13,12 +13,7 @@ echo ""
 source /opt/ros/humble/setup.bash
 source ~/ardu_ws/install/setup.bash
 
-# Fix library path issues
-unset GTK_PATH
-unset QT_PLUGIN_PATH
-export QT_QPA_PLATFORM_PLUGIN_PATH=/opt/ros/humble/lib/qt-5/plugins
-
-# Launch RViz with SLAM config
-QT_QPA_PLATFORM=xcb ros2 run rviz2 rviz2 -d ~/ardu_ws/slam_view.rviz
+# Use wrapper script to avoid library conflicts
+~/ardu_ws/rviz2_wrapper.sh -d ~/ardu_ws/slam_view.rviz
 
 echo "RViz closed."

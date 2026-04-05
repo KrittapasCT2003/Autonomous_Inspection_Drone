@@ -1,0 +1,62 @@
+# Xbox 360 Joystick Configuration for ArduPilot Drone Control
+# Device: 045e-028e-Microsoft X-Box 360 pad
+
+# Joy node parameters
+joy_node:
+  ros__parameters:
+    device_id: 0
+    device_name: ""
+    deadzone: 0.05
+    autorepeat_rate: 20.0
+    coalesce_interval_ms: 1
+
+# Teleop twist joy parameters
+teleop_node:
+  ros__parameters:
+    axis_linear:
+      x: 1  # Left stick vertical (pitch forward/backward)
+    scale_linear:
+      x: 2.0
+      
+    axis_angular:
+      yaw: 0  # Left stick horizontal (yaw left/right)
+    scale_angular:
+      yaw: 1.0
+    
+    # Right stick for throttle and roll
+    enable_button: 4  # LB button (must hold to enable)
+    enable_turbo_button: 5  # RB button (turbo mode)
+
+# Xbox 360 Controller Button/Axis Mapping Reference:
+# Axes:
+#   0: Left stick Left/Right (roll) [-1.0 = left, 1.0 = right]
+#   1: Left stick Up/Down (pitch) [-1.0 = forward, 1.0 = backward]  
+#   2: LT trigger [1.0 to -1.0]
+#   3: Right stick Left/Right (yaw) [-1.0 = left, 1.0 = right]
+#   4: Right stick Up/Down (throttle) [-1.0 = up, 1.0 = down]
+#   5: RT trigger [1.0 to -1.0]
+#   6: D-pad Left/Right [-1.0 = left, 1.0 = right]
+#   7: D-pad Up/Down [-1.0 = up, 1.0 = down]
+#
+# Buttons (0=released, 1=pressed):
+#   0: A button
+#   1: B button
+#   2: X button
+#   3: Y button
+#   4: LB button (Left Bumper)
+#   5: RB button (Right Bumper)
+#   6: Back button
+#   7: Start button
+#   8: Xbox button
+#   9: Left stick press
+#   10: Right stick press
+
+# ArduPilot Joy Control Mapping:
+# axes[0] = Roll (left stick horizontal)
+# axes[1] = Pitch (left stick vertical)
+# axes[2] = Throttle (right stick vertical)
+# axes[3] = Yaw (right stick horizontal)
+# buttons[0] = Arm/Disarm
+# buttons[1] = Mode switch (GUIDED/LOITER)
+# buttons[2] = RTL (Return to Launch)
+# buttons[3] = Land

@@ -92,13 +92,14 @@ def generate_launch_description():
     with open(sdf_file, "r") as infp:
         robot_desc = infp.read()
 
-    # Static TF: odom -> base_link (will be updated by odometry)
-    static_tf_odom = Node(
-        package="tf2_ros",
-        executable="static_transform_publisher",
-        name="odom_to_base_link",
-        arguments=["0", "0", "0", "0", "0", "0", "odom", "base_link"],
-    )
+    # DO NOT use static TF for odom -> base_link!
+    # Gazebo odometry plugin will publish this transform dynamically
+    # static_tf_odom = Node(
+    #     package="tf2_ros",
+    #     executable="static_transform_publisher",
+    #     name="odom_to_base_link",
+    #     arguments=["0", "0", "0", "0", "0", "0", "odom", "base_link"],
+    # )
 
     # Static TF: base_link -> base_scan (LiDAR mount)
     static_tf_scan = Node(
@@ -162,7 +163,7 @@ def generate_launch_description():
         gz_sim_server,
         gz_sim_gui,
         sitl,
-        static_tf_odom,
+        # static_tf_odom,  # REMOVED - use Gazebo odometry instead
         static_tf_scan,
         robot_state_publisher,
         spawn_robot,
